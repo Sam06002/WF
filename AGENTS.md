@@ -39,3 +39,4 @@ Pseudonymous feed for one office. Design: `docs/ARCHITECTURE.md`. Tasks: `tasks/
 
 ## Checks
 `npm run build`, `npm test`, `npm run lint` (tests and lint are set up in T0).
+- After each task, update tasks/STATUS.md: Now, Progress and Session log.
