@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
     "@radix-ui/react-toast": "^1.2.15",
@@ -16,6 +17,7 @@
     "framer-motion": "^12.23.12",
     "lucide-react": "^0.543.0",
     "next": "16.5.3",
+    "postgres": "3.4.12",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "tailwind-merge": "^3.3.1"
