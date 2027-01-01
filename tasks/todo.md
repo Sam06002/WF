@@ -2,9 +2,9 @@
 
 - [x] **T0 Clean base** (s2, s3). npm only: delete `pnpm-lock.yaml`, `.eslintrc.js` and the `pnpm` block; match `eslint-config-next` to Next; lint script `eslint .`; add vitest. Fix README.
   Done: `npm ci`, build, lint and test all run.
-- [ ] **T1 Database** (s3, s4). `db.ts`, migration, `migrate.mjs`.
+- [x] **T1 Database** (s3, s4). `db.ts`, migration, `migrate.mjs`.
   Done: migration applies to an empty database; all 7 tables have row level security.
-  Status: implementation prepared; real PostgreSQL verification blocked pending a test environment that can start the database.
+  Verified independently by the project owner on PostgreSQL 16.2: 4/4 tests passed, migration ran twice correctly, and all 8 tables (7 application tables + migration tracker) have RLS.
 - [ ] **T2 Identity** (s5). `crypto.ts`, `session.ts`, `accounts.ts`, `make-codes.mjs`, `/join`, `/login`, `/recover`, logout.
   Done: a used code fails; a taken alias keeps the code; lockout works; tests pass.
 - [ ] **T3 Remove old auth** (s8). Delete test users, `AuthContext`, `ProtectedRoute`, `/signup`, `/logout`, `/dms`, `/profile`, `HOME-PREVIEW.md` and unused components.
