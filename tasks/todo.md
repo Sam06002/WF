@@ -4,7 +4,7 @@
   Done: `npm ci`, build, lint and test all run.
 - [x] **T1 Database** (s3, s4). `db.ts`, migration, `migrate.mjs`.
   Done: migration applies to an empty database; all 7 tables have row level security.
-  Verified independently by the project owner on PostgreSQL 16.2: 4/4 tests passed, migration ran twice correctly, and all 8 tables (7 application tables + migration tracker) have RLS.
+  Verified independently by Claude in a separate PostgreSQL 16.2 environment, as confirmed by the project owner: 4/4 tests passed, migration ran twice correctly, and all 8 tables (7 application tables + migration tracker) have RLS.
 - [ ] **T2 Identity** (s5). `crypto.ts`, `session.ts`, `accounts.ts`, `make-codes.mjs`, `/join`, `/login`, `/recover`, logout.
   Done: a used code fails; a taken alias keeps the code; lockout works; tests pass.
 - [ ] **T3 Remove old auth** (s8). Delete test users, `AuthContext`, `ProtectedRoute`, `/signup`, `/logout`, `/dms`, `/profile`, `HOME-PREVIEW.md` and unused components.
