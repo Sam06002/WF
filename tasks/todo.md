@@ -1,4 +1,6 @@
-# Tasks (one per Codex session, in order)
+# Tasks (one per session, in order)
+
+Work directly on `main`; commit and push each verified task, then report its checks and status for owner review.
 
 - [x] **T0 Clean base** (s2, s3). npm only: delete `pnpm-lock.yaml`, `.eslintrc.js` and the `pnpm` block; match `eslint-config-next` to Next; lint script `eslint .`; add vitest. Fix README.
   Done: `npm ci`, build, lint and test all run.

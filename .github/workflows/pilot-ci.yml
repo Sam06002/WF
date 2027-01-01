@@ -1,8 +1,8 @@
-name: Pilot checks
+name: Main checks
 
 on:
-  pull_request:
-    branches: [pilot]
+  push:
+    branches: [main]
 
 permissions:
   contents: read

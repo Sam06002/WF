@@ -22,12 +22,14 @@ Pseudonymous feed for one office. Design: `docs/ARCHITECTURE.md`. Tasks: `tasks/
 
 ## Each session
 1. Read `tasks/lessons.md`, then only the task you were given and the architecture sections it names.
-2. Reply with a short plan and wait for approval.
+2. Work directly on `main` after the owner requests a task. Briefly explain the plan; ask for approval when a new dependency, architecture change, or consequential decision requires it.
 3. Do that one task. Don't start the next.
-4. Prove it works (commands and output), then tick the task.
-5. After any correction from me, add a rule to `tasks/lessons.md`.
+4. Prove it works (commands and output), then tick the task only when verification is complete. Commit and push directly to `main`; no new branches or pull requests.
+5. Report the commit hash, changes, test results and GitHub Actions status for owner review. Run an independent security review for T2 before pushing its implementation.
+6. After any correction from me, add a rule to `tasks/lessons.md`.
 
 ## Rules
+- Never force-push, rewrite history, overwrite uncommitted work, or bypass failing checks.
 - Simplest change that works. Small diffs, no hacks, no unrelated refactors.
 - Use npm. Ask before adding a dependency not named in the architecture.
 - Never store or log emails, real names, IP addresses, passwords or codes.
