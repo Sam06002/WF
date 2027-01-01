@@ -1,125 +1,24 @@
 # WhisperFeed
 
-A modern, privacy-focused social platform that enables anonymous sharing and authentic conversations in a secure environment.
+WhisperFeed is a pseudonymous workplace timeline for one office. The current prototype uses fictional aliases and in-memory posts. You can post, like and reply inline. Refreshing the page resets the feed.
 
-## 🚀 Features
+## Run the local preview
 
-- 🔒 **Secure Authentication** - Built with NextAuth.js for secure user authentication
-- 🎨 **Modern UI** - Clean, responsive design with Tailwind CSS and Radix UI
-- ✨ **Animated Backgrounds** - Engaging visual experience with smooth animations
-- 🔔 **Toast Notifications** - User-friendly feedback system
-- 🛡️ **Protected Routes** - Secure access control for authenticated users
-- 📱 **Mobile-First** - Fully responsive design that works on all devices
-- ⚡ **Fast & Optimized** - Built with Next.js 13+ for optimal performance
+Use Node.js 22.13 or newer and npm. From the repository root, run:
 
-## 🛠️ Tech Stack
+```sh
+npm ci
+npm run dev
+```
 
-- **Framework**: [Next.js 15](https://nextjs.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) with [Radix UI](https://www.radix-ui.com/)
-- **Authentication**: [NextAuth.js](https://next-auth.js.org/)
-- **State Management**: React Context API
-- **Form Handling**: React Hook Form
-- **Icons**: [Lucide Icons](https://lucide.dev/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Type Safety**: TypeScript
-- **Package Manager**: pnpm
+Open [the local home feed](http://localhost:3000/home). The root redirects there. The preview requires no database or environment variables. Legacy login and signup screens use demonstration logic. Employee authentication and persistent storage are planned work.
 
-## 🚀 Getting Started
+## Verify the project
 
-### Prerequisites
+```sh
+npm ci && npm run build && npm run lint && npm test
+```
 
-- Node.js 18+ and pnpm installed
-- Git for version control
+The app uses Next.js App Router, React, TypeScript and Tailwind CSS. ESLint checks the source and Vitest runs the tests. The production build deliberately returns 404 for the development-only home feed.
 
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Sam06002/WhisperFeedTest2.git
-   cd WhisperFeedTest2
-   ```
-
-2. Install dependencies:
-   ```bash
-   pnpm install
-   ```
-
-3. Set up environment variables:
-   Create a `.env.local` file in the root directory and add the following:
-   ```env
-   NEXTAUTH_SECRET=your-secret-here
-   NEXTAUTH_URL=http://localhost:3000
-   ```
-
-4. Start the development server:
-   ```bash
-   pnpm dev
-   ```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 🎯 Usage
-
-### Authentication
-- The app uses a simple email/password authentication system
-- For development, you can use any email (no verification required)
-- Passwords must be at least 6 characters long
-
-### Development Workflow
-
-- Run the development server:
-  ```bash
-  pnpm dev
-  ```
-
-- Lint your code:
-  ```bash
-  pnpm lint
-  ```
-
-- Build for production:
-  ```bash
-  pnpm build
-  ```
-
-- Start production server:
-  ```bash
-  pnpm start
-  ```
-
-## 🤝 Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. Fork the repository
-2. Create a new branch:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. Make your changes and commit them:
-   ```bash
-   git commit -m "Add some feature"
-   ```
-4. Push to the branch:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-5. Open a pull request
-
-### Code Style
-- Follow the existing code style
-- Use TypeScript for type safety
-- Keep components small and focused
-- Write meaningful commit messages
-- Run linter before committing
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Radix UI](https://www.radix-ui.com/)
-- [Lucide Icons](https://lucide.dev/)
+See the [architecture](docs/ARCHITECTURE.md) and [task list](tasks/todo.md) for the pilot scope.

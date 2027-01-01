@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Loader2 } from 'lucide-react';
 
@@ -18,9 +18,6 @@ export default function ProtectedRoute({
 }: ProtectedRouteProps) {
   const router = useRouter();
   const { user, isAuthenticated, isLoading } = useAuth();
-  const [isAuthorized, setIsAuthorized] = useState(false);
-  const [isChecking, setIsChecking] = useState(true);
-
   useEffect(() => {
     if (!isLoading) {
       // Redirect to login if not authenticated
@@ -30,27 +27,24 @@ export default function ProtectedRoute({
       // Redirect to home if user doesn't have required role
       else if (requiredRole === 'admin' && user?.role !== 'admin') {
         router.push('/');
-      } else {
-        setIsAuthorized(true);
       }
-      setIsChecking(false);
     }
   }, [isAuthenticated, isLoading, router, requiredRole, user, redirectTo]);
 
   // Show loading state
-  if (isLoading || isChecking) {
+  if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-background">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
         <p className="mt-4 text-sm text-muted-foreground">
-          {isLoading ? 'Loading...' : 'Checking permissions...'}
+          Loading...
         </p>
       </div>
     );
   }
 
   // Render children only if authenticated and has required role
-  if (isAuthorized && isAuthenticated && (requiredRole === 'user' || user?.role === 'admin')) {
+  if (isAuthenticated && (requiredRole === 'user' || user?.role === 'admin')) {
     return <>{children}</>;
   }
 

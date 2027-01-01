@@ -6,7 +6,6 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Home, Search, Bell, Mail, Bookmark, List, User, MoreHorizontal, LogIn, LogOut } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { useEffect, useState } from 'react';
 
 type NavItem = {
   name: string;
@@ -18,21 +17,14 @@ type NavItem = {
 export function Nav() {
   const router = useRouter();
   const { user, isAuthenticated, logout, isLoading } = useAuth();
-  const [isClient, setIsClient] = useState(false);
   const pathname = usePathname();
-
-  // Fix hydration issues with Next.js
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const handleLogout = () => {
     logout();
     router.push('/login');
   };
 
-  // Don't render anything during server-side rendering
-  if (!isClient || isLoading) {
+  if (isLoading) {
     return null;
   }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useSyncExternalStore, useState, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { getCurrentUser, loginUser, logout as authLogout } from '@/lib/auth/auth';
 import type { User } from '@/lib/auth/auth';
@@ -20,18 +20,20 @@ type AuthProviderProps = {
   children: ReactNode;
 };
 
+const subscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  return hydrated ? <ClientAuthProvider>{children}</ClientAuthProvider> : null;
+}
+
+function ClientAuthProvider({ children }: AuthProviderProps) {
+  const [user, setUser] = useState<User | null>(getCurrentUser);
+  const [isLoading, setIsLoading] = useState(false);
   const isAuthenticated = !!user;
   const router = useRouter();
-
-  // Check for existing session on mount
-  useEffect(() => {
-    const user = getCurrentUser();
-    setUser(user);
-    setIsLoading(false);
-  }, []);
 
   const login = async (username: string, password: string): Promise<boolean> => {
     try {

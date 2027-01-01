@@ -24,3 +24,8 @@ export function makeDemoFeed(now: number): Post[] {
     }] : [],
   }));
 }
+
+export function loadDemoFeed() {
+  const now = Date.now();
+  return { posts: makeDemoFeed(now), now };
+}

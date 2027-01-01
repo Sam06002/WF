@@ -1,6 +1,6 @@
 # Tasks (one per Codex session, in order)
 
-- [ ] **T0 Clean base** (s2, s3). npm only: delete `pnpm-lock.yaml`, `.eslintrc.js` and the `pnpm` block; match `eslint-config-next` to Next; lint script `eslint .`; add vitest. Fix README.
+- [x] **T0 Clean base** (s2, s3). npm only: delete `pnpm-lock.yaml`, `.eslintrc.js` and the `pnpm` block; match `eslint-config-next` to Next; lint script `eslint .`; add vitest. Fix README.
   Done: `npm ci`, build, lint and test all run.
 - [ ] **T1 Database** (s3, s4). `db.ts`, migration, `migrate.mjs`.
   Done: migration applies to an empty database; all 7 tables have row level security.

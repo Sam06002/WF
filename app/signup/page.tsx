@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, Variants } from "framer-motion";
 import StarBackground from "@/components/StarBackground";
 
@@ -47,18 +47,9 @@ const itemVariants: Variants = {
  * Features smooth animations and transitions for a premium feel.
  */
 export default function SignupPage() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [username, setUsername] = useState(randomUsername);
+  const [password, setPassword] = useState(randomPassword);
   const [copiedField, setCopiedField] = useState<null | "username" | "password">(null);
-  const [isMounted, setIsMounted] = useState(false);
-
-  // Initialize with random credentials on mount
-  useEffect(() => {
-    setUsername(randomUsername());
-    setPassword(randomPassword());
-    setIsMounted(true);
-  }, []);
-
   const handleCopy = (value: string, which: "username" | "password") => {
     navigator.clipboard.writeText(value);
     setCopiedField(which);
@@ -69,11 +60,6 @@ export default function SignupPage() {
     setUsername(randomUsername());
     setPassword(randomPassword());
   };
-
-  // Don't render on server to avoid hydration mismatch
-  if (!isMounted) {
-    return null;
-  }
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 relative">

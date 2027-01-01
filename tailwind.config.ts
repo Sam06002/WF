@@ -1,3 +1,5 @@
+import forms from '@tailwindcss/forms';
+import typography from '@tailwindcss/typography';
 import type { Config } from "tailwindcss";
 
 const colors = {
@@ -227,9 +229,9 @@ export default {
   },
   
   plugins: [
-    require('@tailwindcss/forms')({
+    forms({
       strategy: 'class',
     }),
-    require('@tailwindcss/typography'),
+    typography,
   ],
 } satisfies Config;
